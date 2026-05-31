@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-night-950 text-gray-100;
+    background: linear-gradient(180deg, #020617 0%, #0f172a 50%, #1e3a5f 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 #0f172a;
+  }
+  
+  *::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  *::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-sky-600 to-sky-500 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    background-size: 200% 200%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  
+  .btn-primary:hover {
+    @apply transform -translate-y-1 shadow-glow-blue-strong;
+    background-position: 100% 0;
+  }
+  
+  .btn-primary:active {
+    @apply transform translate-y-0;
+  }
+  
+  .btn-secondary {
+    @apply relative overflow-hidden bg-gradient-to-r from-night-700 to-night-600 text-white px-6 py-3 rounded-lg font-medium border border-sky-500/30 transition-all duration-300;
+  }
+  
+  .btn-secondary:hover {
+    @apply transform -translate-y-1 border-sky-400/50 shadow-glow-blue;
+    background: linear-gradient(135deg, #1e293b 0%, #1e3a5f 100%);
+  }
+  
+  .card {
+    @apply relative bg-night-800/50 backdrop-blur-sm border border-sky-500/20 rounded-xl p-6 transition-all duration-300;
+  }
+  
+  .card:hover {
+    @apply border-sky-400/40 shadow-glow-blue transform -translate-y-1;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 bg-night-900/50 border border-sky-500/30 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-sky-400 focus:shadow-glow-blue transition-all duration-300;
+  }
+  
+  .nav-link {
+    @apply relative px-4 py-2 rounded-lg transition-all duration-300 overflow-hidden;
+  }
+  
+  .nav-link::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-sky-600/20 to-sky-400/20 opacity-0 transition-opacity duration-300;
+  }
+  
+  .nav-link:hover::before {
+    @apply opacity-100;
+  }
+  
+  .nav-link.active {
+    @apply bg-gradient-to-r from-sky-600 to-sky-500 text-white shadow-glow-blue;
+  }
+  
+  .stat-card {
+    @apply relative overflow-hidden bg-gradient-to-br from-night-800/50 to-night-900/50 backdrop-blur-sm border border-sky-500/20 rounded-xl p-6 text-center transition-all duration-300;
+  }
+  
+  .stat-card:hover {
+    @apply border-sky-400/40 shadow-glow-blue transform scale-105;
+  }
+  
+  .star {
+    @apply absolute rounded-full bg-star-white animate-star-twinkle;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-effect {
+    @apply bg-night-800/30 backdrop-blur-md border border-sky-500/20;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-sky-400 via-sky-300 to-sky-400 bg-clip-text text-transparent;
+  }
+  
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
